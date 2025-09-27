@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Billie Eilish — Fan Site Imersivo</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+  :root{
+    --bg:#070707;
+    --card:#0f1720;
+    --accent:#39ff14; /* verde Billie */
+    --accent-2:#4dd0ff;
+    --muted:rgba(255,255,255,0.75);
+    --glass: rgba(255,255,255,0.03);
+    --radius:14px;
+    --maxw:1100px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(67,255,98,0.03), transparent),
+                radial-gradient(900px 500px at 90% 90%, rgba(77,208,255,0.02), transparent),
+                var(--bg);
+    color: #e9eef7;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.6;
+    overflow-y: auto;
+  }
+
+  /* layout */
+  .wrap{max-width:var(--maxw); margin:28px auto; padding:28px;}
+  header{
+    display:flex;
+    gap:20px;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:22px;
+  }
+  .brand{
+    display:flex; gap:16px; align-items:center;
+  }
+  .brand-logo{
+    width:84px; height:84px; border-radius:12px; overflow:hidden; flex:0 0 84px;
+    transform-style:preserve-3d; transition:transform .6s cubic-bezier(.2,.9,.3,1);
+    box-shadow:0 6px 20px rgba(0,0,0,0.6);
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.15));
+  }
+  .brand-logo img{width:100%; height:100%; object-fit:contain; display:block}
+  .brand h1{font-size:20px; margin:0; color:var(--accent)}
+  .brand p{margin:0; color:var(--muted); font-size:13px}
+
+  .header-actions{display:flex; gap:10px; align-items:center}
+  .btn{
+    background:transparent; border:1px solid rgba(255,255,255,0.06);
+    padding:8px 12px; border-radius:10px; color:var(--muted);
+    cursor:pointer; font-weight:600; transition:all .22s;
+  }
+  .btn:hover{transform:translateY(-4px); box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+  .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#041017; border:0}
+  nav.topnav{
+    display:flex; gap:12px; align-items:center;
+    background:var(--glass); padding:10px; border-radius:12px;
+    backdrop-filter: blur(6px); border:1px solid rgba(255,255,255,0.03);
+  }
+  nav.topnav a{
+    color:var(--muted); text-decoration:none; padding:8px 12px; border-radius:8px; font-weight:600;
+    transition:all .18s;
+  }
+  nav.topnav a:hover{color:var(--accent); background:rgba(255,255,255,0.02)}
+
+  main{display:grid; gap:22px; grid-template-columns: 1fr 360px; align-items:start;}
+  @media (max-width:980px){ main{grid-template-columns:1fr; } .brand-logo{width:72px;height:72px} }
+
+  /* left column - content */
+  .panel{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+    border-radius:var(--radius);
+    padding:20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+
+  /* Hero */
+  .hero{
+    display:flex; gap:18px; align-items:center;
+    padding:18px; margin-bottom:14px;
+  }
+  .hero .intro{
+    flex:1;
+  }
+  .hero h2{margin:0; font-size:24px; color:var(--accent)}
+  .hero p {margin:8px 0 0; color:var(--muted)}
+  .hero .art{ width:220px; flex:0 0 220px; border-radius:12px; overflow:hidden; transform-style:preserve-3d; transition:transform .6s cubic-bezier(.2,.9,.3,1); }
+  .hero .art img{width:100%; height:100%; object-fit:cover; display:block}
+
+  /* reveal animation */
+  .reveal{opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.show{opacity:1; transform:none}
+
+  /* biography */
+  .bio{white-space:pre-wrap; font-size:15px; color:#e6eef8}
+  .bio .lead{color:var(--muted); margin-bottom:12px}
+
+  /* discography timeline */
+  .timeline{display:flex; flex-direction:column; gap:12px}
+  .album{
+    display:flex; gap:12px; align-items:center; padding:12px; border-radius:10px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.06));
+    border:1px solid rgba(255,255,255,0.02);
+  }
+  .album .thumb{width:72px;height:72px;border-radius:8px; overflow:hidden; flex:0 0 72px}
+  .album .info h4{margin:0;font-size:16px;color:var(--accent)}
+  .album .info p{margin:6px 0 0; color:var(--muted); font-size:13px}
+
+  /* gallery */
+  .gallery{
+    display:grid; grid-template-columns: repeat(3,1fr); gap:10px;
+  }
+  .gallery figure{ margin:0; border-radius:10px; overflow:hidden; cursor:pointer; transform:translateZ(0); transition:transform .45s cubic-bezier(.2,.9,.3,1), box-shadow .45s; }
+  .gallery img{width:100%; height:120px; object-fit:cover; display:block}
+  .gallery figure:hover{ transform:translateY(-8px) rotateX(6deg) scale(1.03); box-shadow:0 18px 40px rgba(0,0,0,0.6) }
+
+  /* modal */
+  .modal{
+    position:fixed; inset:0; background:rgba(0,0,0,0.7); display:flex; align-items:center; justify-content:center;
+    z-index:9999; opacity:0; pointer-events:none; transition:opacity .2s;
+  }
+  .modal.open{opacity:1; pointer-events:auto}
+  .modal .card{width:min(900px,94%); background:#041017; padding:18px; border-radius:12px; position:relative}
+  .modal img{width:100%; border-radius:8px; display:block}
+
+  .close{
+    position:absolute; right:12px; top:12px; background:rgba(255,255,255,0.03); border:0; color:var(--muted);
+    padding:8px 10px; border-radius:8px; cursor:pointer;
+  }
+
+  /* right column - aside */
+  aside .widget{margin-bottom:16px; padding:14px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.04)); border:1px solid rgba(255,255,255,0.03)}
+  .news-list{display:flex; flex-direction:column; gap:12px}
+  .news{display:flex; gap:12px; align-items:flex-start}
+  .news .dot{width:8px;height:8px;border-radius:50%; background:var(--accent); margin-top:6px}
+  .news h5{margin:0;font-size:14px;color:var(--accent-2)}
+  .news p{margin:6px 0 0;color:var(--muted); font-size:13px}
+
+  /* footer */
+  footer{margin-top:28px; text-align:center; color:#9fb3c8; font-size:13px; padding:18px 0}
+
+  /* small screens */
+  @media (max-width:640px){
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .hero{flex-direction:column; align-items:flex-start}
+    .hero .art{width:100%}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-logo" id="logoTilt">
+          <img src="Billie-Eilish-Logo.png" alt="Billie logo">
+        </div>
+        <div>
+          <h1>Billie Eilish</h1>
+          <p>Biografia • Discografia • Galeria • Notícias</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <nav class="topnav" aria-label="Navegação principal">
+          <a href="#biografia">Biografia</a>
+          <a href="#discografia">Discografia</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#noticias">Últimas</a>
+        </nav>
+        <button class="btn primary" onclick="openStore()">Loja</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- left column -->
+      <div>
+        <section class="panel hero reveal" aria-labelledby="welcomeTitle">
+          <div class="intro">
+            <h2 id="welcomeTitle">Seja bem vinda ao site da BILLIE EILISH</h2>
+            <p>Explore a carreira, discografia, galeria e as últimas novidades da artista. Clique nas imagens para interagir.</p>
+            <div style="margin-top:12px;">
+              <button class="btn" onclick="document.querySelector('#biografia').scrollIntoView({behavior:'smooth'})">Ler biografia</button>
+              <button class="btn" onclick="document.querySelector('#galeria').scrollIntoView({behavior:'smooth'})">Abrir galeria</button>
+            </div>
+          </div>
+          <div class="art" id="heroArt">
+            <img src="billie-eilish-american-singer-portrait-white-background-5k-1440x2560-5872.jpg" alt="Billie portrait">
+          </div>
+        </section>
+
+        <section id="biografia" class="panel reveal" aria-labelledby="bioTitle">
+          <h2 id="bioTitle">Biografia</h2>
+          <div class="bio">
+            <!-- full biography text (from the user) -->
+            <p class="lead">Billie Eilish Pirate Baird O’Connell, conhecida mundialmente apenas como Billie Eilish, nasceu no dia 18 de dezembro de 2001, em Los Angeles, Califórnia, Estados Unidos. Desde muito jovem, demonstrou grande interesse pela música, o que não foi surpresa, já que cresceu em uma família extremamente artística e envolvida com o universo da criação musical e audiovisual. Seus pais, Maggie Baird e Patrick O’Connell, são atores e músicos, e sempre incentivaram os filhos a explorar diferentes formas de expressão artística. Seu irmão mais velho, Finneas O’Connell, também se destacou como cantor, compositor e produtor musical, tornando-se peça fundamental no início e desenvolvimento da carreira da artista.</p>
+
+            <p>Desde a infância, Billie foi educada em casa, em um ambiente que estimulava a criatividade e a liberdade artística. Essa escolha dos pais fez com que ela tivesse tempo para explorar suas paixões, como música, dança e escrita. Aos 8 anos, Billie já participava de um coral infantil, onde começou a desenvolver técnicas vocais e aperfeiçoar sua forma de cantar. Além disso, também frequentou aulas de dança, o que mais tarde teria influência em seus videoclipes e apresentações ao vivo.</p>
+
+            <p>O verdadeiro ponto de virada na vida de Billie Eilish aconteceu quando, ainda adolescente, ela começou a compor e gravar músicas em casa junto com Finneas. Em 2015, com apenas 13 anos, gravou a canção “Ocean Eyes”, escrita originalmente por seu irmão para sua própria banda. Finneas sugeriu que Billie gravasse a música, e juntos a lançaram na plataforma SoundCloud, sem grandes pretensões. Para a surpresa de ambos, a faixa viralizou rapidamente, chamando a atenção de gravadoras, críticos e, principalmente, do público jovem que se identificava com a sua voz suave, melódica e com as letras emocionais.</p>
+
+            <p>A repercussão de “Ocean Eyes” abriu portas para Billie. Em 2017, ela lançou seu primeiro EP, intitulado “Don’t Smile at Me”, que trouxe faixas marcantes como “Bellyache”, “Idontwannabeyouanymore” e “Copycat”. O EP consolidou sua imagem como uma nova promessa da música pop alternativa, mesclando elementos de pop, trap, eletrônica e indie. A estética sombria e introspectiva de suas músicas, aliada ao estilo único, chamaram a atenção do público e da crítica especializada. Nessa fase, Billie passou a ganhar destaque internacional, realizando turnês e acumulando uma legião de fãs fiéis.</p>
+
+            <p>Em 2019, Billie lançou seu aguardado álbum de estreia, “When We All Fall Asleep, Where Do We Go?”, que foi um marco em sua carreira. O disco trouxe sucessos como “Bad Guy”, “Bury a Friend”, “You Should See Me in a Crown” e “When the Party’s Over”. O impacto foi gigantesco: o álbum estreou em primeiro lugar na parada Billboard 200 e colocou Billie como a artista mais jovem da história a alcançar tal feito. Além disso, a faixa “Bad Guy” alcançou o topo da Billboard Hot 100, desbancando sucessos estabelecidos e tornando-se um dos maiores hits daquele ano.</p>
+
+            <p>O sucesso de Billie Eilish não foi apenas comercial, mas também crítico. Em 2020, durante o Grammy Awards, ela fez história ao se tornar a artista mais jovem a vencer, em um único ano, as quatro categorias principais: Álbum do Ano, Gravação do Ano, Canção do Ano e Artista Revelação. Esse feito extraordinário colocou seu nome no hall dos grandes ícones da música contemporânea, mostrando que, apesar da pouca idade, sua carreira já possuía um impacto duradouro.</p>
+
+            <p>Além da música, Billie Eilish também é reconhecida por seu estilo único e personalidade autêntica. Durante os primeiros anos de fama, ela adotou roupas largas e de tons escuros como forma de expressar sua individualidade e afastar julgamentos sobre seu corpo. Essa postura gerou debates sobre padrões estéticos impostos pela indústria da música, e Billie sempre se posicionou de maneira firme sobre a importância da autoaceitação e da liberdade pessoal.</p>
+
+            <p>Em 2021, Billie lançou seu segundo álbum de estúdio, intitulado “Happier Than Ever”, que marcou uma nova fase em sua carreira. Diferente da sonoridade sombria e eletrônica do álbum anterior, esse trabalho trouxe uma abordagem mais madura, com influências de jazz, bossa nova, folk e pop alternativo. O single principal, “Your Power”, destacou-se por sua mensagem contra abusos de poder e por sua delicadeza musical. O título do álbum também representava uma transição em sua vida pessoal, simbolizando maior confiança e clareza em sua jornada artística. A faixa-título, “Happier Than Ever”, tornou-se um dos maiores sucessos de sua carreira, com uma estrutura musical que cresce de forma explosiva e emocional.</p>
+
+            <p>Billie também marcou presença em projetos cinematográficos e culturais. Em 2020, ela gravou a música-tema do filme de James Bond, “No Time to Die”, tornando-se a artista mais jovem a compor e interpretar uma canção para a franquia. A música ganhou o Oscar de Melhor Canção Original em 2022, reforçando ainda mais a sua posição como uma das artistas mais influentes de sua geração.</p>
+
+            <p>Ao longo dos anos, Billie também se destacou por sua forte ligação com causas sociais e ambientais. Ela defende a sustentabilidade, os direitos dos animais e o veganismo, além de utilizar sua plataforma para conscientizar seus fãs sobre questões urgentes, como mudanças climáticas e saúde mental. A cantora sempre fala abertamente sobre sua própria experiência com ansiedade e depressão, inspirando jovens do mundo todo a buscar apoio e a não se sentirem sozinhos em suas lutas pessoais.</p>
+
+            <p>Em termos de estética visual, Billie Eilish revolucionou a forma como artistas pop são percebidos. Seus videoclipes são conhecidos por sua originalidade, trazendo elementos de surrealismo, suspense e até terror psicológico. Essa combinação de música e imagem contribuiu para consolidar sua identidade como uma artista inovadora e autêntica.</p>
+
+            <p>Com o passar do tempo, Billie também passou por transformações em seu estilo pessoal. Se, no início, preferia roupas largas para evitar sexualização precoce, em 2021 ela surpreendeu o mundo ao aparecer na capa da revista Vogue com visuais mais femininos e ousados, demonstrando que sua escolha anterior nunca foi imposição, mas sim uma forma de se sentir confortável. Essa mudança gerou discussões importantes sobre empoderamento, liberdade de escolha e respeito ao corpo feminino.</p>
+
+            <p>Atualmente, Billie Eilish é considerada uma das vozes mais poderosas e originais da música contemporânea. Seu impacto vai além dos números impressionantes de vendas, streams e prêmios. Ela representa uma geração que busca autenticidade, que valoriza a vulnerabilidade e que se identifica com artistas que compartilham suas dores, inseguranças e conquistas de forma verdadeira.</p>
+
+            <p>Billie continua trabalhando em novos projetos musicais, explorando sonoridades diversas e expandindo seu repertório. Sua parceria com Finneas segue sendo a espinha dorsal de sua música, já que os dois compartilham não apenas laços familiares, mas também uma química criativa única que tem rendido sucessos mundiais.</p>
+
+            <p>Apesar da fama global, Billie Eilish mantém uma postura discreta em relação à sua vida pessoal, preferindo focar em sua arte e em seu relacionamento próximo com os fãs. Sua ascensão meteórica é frequentemente comparada à de grandes ícones da música, mas sua originalidade garante que sua trajetória seja única e singular.</p>
+
+            <p>Aos poucos, Billie vai se consolidando não apenas como uma cantora e compositora de sucesso, mas como um verdadeiro ícone cultural do século XXI. Sua capacidade de transformar experiências pessoais em arte universal, aliada à ousadia estética e ao compromisso social, faz dela uma das artistas mais relevantes de sua geração.</p>
+          </div>
+        </section>
+
+        <section id="discografia" class="panel reveal" aria-labelledby="discTitle">
+          <h2 id="discTitle">Discografia (seleção)</h2>
+          <div class="timeline">
+            <article class="album">
+              <div class="thumb"><img src="bilie.avif" alt="When We All Fall Asleep"></div>
+              <div class="info">
+                <h4>When We All Fall Asleep, Where Do We Go? (2019)</h4>
+                <p>Álbum de estreia que lançou Billie ao estrelato global. Inclui “bad guy”, “bury a friend” e outros sucessos.</p>
+              </div>
+            </article>
+
+            <article class="album">
+              <div class="thumb"><img src="bilie1.png" alt="Don't Smile At Me"></div>
+              <div class="info">
+                <h4>Don't Smile at Me (EP, 2017)</h4>
+                <p>EP que consolidou sua sonoridade inicial e abriu caminho para o sucesso internacional.</p>
+              </div>
+            </article>
+
+            <article class="album">
+              <div class="thumb"><img src="billie-eilish-american-singer-portrait-white-background-5k-1440x2560-5872.jpg" alt="Happier Than Ever"></div>
+              <div class="info">
+                <h4>Happier Than Ever (2021)</h4>
+                <p>Trabalho mais maduro, com influências de jazz e folk; aborda fama, poder e crescimento pessoal.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="galeria" class="panel reveal" aria-labelledby="galTitle">
+          <h2 id="galTitle">Galeria de Fotos</h2>
+          <div class="gallery" aria-live="polite">
+            <figure data-src="Billie-Eilish-Logo.png"><img src="Billie-Eilish-Logo.png" alt="Logo"></figure>
+            <figure data-src="bilie1.png"><img src="bilie1.png" alt="Vinil"></figure>
+            <figure data-src="bilie.avif"><img src="bilie.avif" alt="Vinil verde"></figure>
+            <figure data-src="billie-eilish-american-singer-portrait-white-background-5k-1440x2560-5872.jpg"><img src="billie-eilish-american-singer-portrait-white-background-5k-1440x2560-5872.jpg" alt="Portrait"></figure>
+            <figure data-src="billie-eilish-logo-png_seeklogo-367691.png"><img src="billie-eilish-logo-png_seeklogo-367691.png" alt="Logo 2"></figure>
+            <!-- If you want more, add figures with data-src pointing to images -->
+          </div>
+        </section>
+      </div>
+
+      <!-- right column -->
+      <aside>
+        <div class="widget panel reveal" id="noticias">
+          <h3 style="margin-top:0;color:var(--accent)">Últimas notícias</h3>
+          <div class="news-list" id="newsList">
+            <!-- news items injected by JS -->
+          </div>
+          <div style="margin-top:12px; display:flex; gap:8px;">
+            <button class="btn" onclick="loadNews()">Atualizar</button>
+            <button class="btn" onclick="openYT()">Vídeos</button>
+          </div>
+        </div>
+
+        <div class="widget panel reveal">
+          <h3 style="margin-top:0;color:var(--accent)">Acesso rápido</h3>
+          <p style="color:var(--muted); margin:8px 0 12px">Links úteis e interativos</p>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a class="btn" style="text-align:left" href="https://store.billieeilish.com" target="_blank">Loja oficial</a>
+            <a class="btn" style="text-align:left" href="https://www.youtube.com/watch?v=XJBUWZsT38c&list=OLAK5uy_kQbMBLWm9sUrVNnooayU8ilISrC7KintI" target="_blank">Playlist — Vídeos 1</a>
+            <a class="btn" style="text-align:left" href="https://www.youtube.com/watch?v=ebb5AinKxWI&list=OLAK5uy_mYmH6NFnJ6IaH3Ln3wGeVimrFk8FXKzcA" target="_blank">Playlist — Vídeos 2</a>
+          </div>
+        </div>
+
+        <div class="widget panel reveal">
+          <h3 style="margin-top:0;color:var(--accent)">Fatos rápidos</h3>
+          <ul style="margin:0; padding-left:18px; color:var(--muted)">
+            <li>Artista: Billie Eilish</li>
+            <li>Nascida: 18 dez 2001, Los Angeles</li>
+            <li>Parceiro criativo: Finneas O'Connell</li>
+            <li>Gênero: Pop alternativo / Electropop</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <p>Site fan-made — conteúdo para fins educativos e de demonstração.</p>
+      <p style="margin-top:8px; font-size:12px; color:rgba(255,255,255,0.35)">Imagens usadas conforme envio do usuário — salve os arquivos na mesma pasta que este HTML.</p>
+    </footer>
+  </div>
+
+  <!-- modal -->
+  <div class="modal" id="modal">
+    <div class="card" role="dialog" aria-modal="true">
+      <button class="close" aria-label="Fechar" id="closeModal">Fechar ✕</button>
+      <img id="modalImg" src="" alt="Imagem ampliada">
+    </div>
+  </div>
+
+<script>
+/* ------ Small interactive behaviors ------ */
+
+/* tilt hero image on mouse move */
+const heroArt = document.getElementById('heroArt');
+heroArt.addEventListener('mousemove', e=>{
+  const rect = heroArt.getBoundingClientRect();
+  const cx = rect.left + rect.width/2;
+  const cy = rect.top + rect.height/2;
+  const dx = (e.clientX - cx)/rect.width;
+  const dy = (e.clientY - cy)/rect.height;
+  heroArt.style.transform = `perspective(900px) rotateY(${dx*8}deg) rotateX(${ -dy*6 }deg) scale(1.02)`;
+});
+heroArt.addEventListener('mouseleave', ()=> heroArt.style.transform = 'none');
+
+/* tilt small brand logo */
+const logo = document.getElementById('logoTilt');
+logo.addEventListener('mousemove', e=>{
+  const rect = logo.getBoundingClientRect();
+  const dx = (e.clientX - (rect.left + rect.width/2))/rect.width;
+  logo.style.transform = `perspective(600px) rotateY(${dx*10}deg)`;
+});
+logo.addEventListener('mouseleave', ()=> logo.style.transform = 'none');
+
+/* reveal sections on scroll */
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting) en.target.classList.add('show');
+  });
+},{threshold:0.12});
+reveals.forEach(r=>io.observe(r));
+
+/* gallery modal */
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modalImg');
+const closeModal = document.getElementById('closeModal');
+document.querySelectorAll('.gallery figure').forEach(fig=>{
+  fig.addEventListener('click', ()=>{
+    const src = fig.getAttribute('data-src');
+    modalImg.src = src;
+    modal.classList.add('open');
+  });
+});
+closeModal.addEventListener('click', ()=> modal.classList.remove('open'));
+modal.addEventListener('click', (e)=> { if(e.target===modal) modal.classList.remove('open'); });
+
+/* news (static sample) - you can replace with live fetch if you want */
+const sampleNews = [
+  {title:'Nova turnê anunciada', text:'Billie anuncia datas adicionais em estádios para a turnê mundial.'},
+  {title:'Prêmio reconhece impacto', text:'Artista recebe prêmio por impacto cultural e ativismo ambiental.'},
+  {title:'Nova faixa surpresa', text:'Billie lança single inédito com produção de Finneas.'}
+];
+function renderNews(items){
+  const list = document.getElementById('newsList');
+  list.innerHTML = '';
+  items.forEach(it=>{
+    const node = document.createElement('div');
+    node.className = 'news';
+    node.innerHTML = `<div class="dot" aria-hidden="true"></div>
+      <div><h5>${it.title}</h5><p>${it.text}</p></div>`;
+    list.appendChild(node);
+  });
+}
+function loadNews(){
+  // simulate refresh animation
+  renderNews([{title:'Carregando...', text:'Buscando últimas atualizações...'}]);
+  setTimeout(()=>renderNews(sampleNews), 700);
+}
+loadNews();
+
+/* open external links */
+function openStore(){ window.open('https://store.billieeilish.com','_blank') }
+function openYT(){ window.open('https://www.youtube.com/','_blank') }
+
+/* keyboard accessibility: close modal on Esc */
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') modal.classList.remove('open'); });
+
+/* optional: reduce motion preference */
+if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+  document.querySelectorAll('*').forEach(el=> el.style.transition='none');
+}
+</script>
+</body>
+</html>
